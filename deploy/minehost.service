@@ -1,0 +1,16 @@
+[Unit]
+Description=MineHost backend
+After=network.target docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=minehost
+WorkingDirectory=/opt/minehost/backend
+EnvironmentFile=/opt/minehost/backend/.env
+ExecStart=/usr/bin/node dist/main.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
